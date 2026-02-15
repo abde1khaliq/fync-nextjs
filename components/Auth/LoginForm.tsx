@@ -1,8 +1,27 @@
+"use client";
+
 import { Box, Button, Flex, Input, Text, Image, Link } from "@chakra-ui/react";
-import { Mail, Lock } from "lucide-react";
+import { Mail, Lock, Loader } from "lucide-react";
+import { signIn, useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 import { FaApple } from "react-icons/fa";
 
 const LoginPage = () => {
+  const { status } = useSession();
+  const router = useRouter();
+
+  if (status === "loading") {
+    return <Loader />;
+  }
+
+  if (status === "unauthenticated") {
+    router.push("/login");
+  }
+
+  if (status === "authenticated") {
+    router.push("/me");
+  }
+
   return (
     <Flex
       minH="100vh"
@@ -43,6 +62,7 @@ const LoginPage = () => {
         {/* Social Login Buttons */}
         <Flex direction="column" gap={2} mb={4}>
           <Button
+            onClick={() => signIn("google")}
             w="100%"
             variant="outline"
             size="sm"
