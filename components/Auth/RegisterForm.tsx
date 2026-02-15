@@ -1,27 +1,11 @@
 "use client";
 
 import { Box, Button, Flex, Input, Text, Image, Link } from "@chakra-ui/react";
-import { User, Mail, Lock, Apple, Loader } from "lucide-react";
-import { signIn, useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { User, Mail, Lock } from "lucide-react";
+import { signIn } from "next-auth/react";
 import { FaApple } from "react-icons/fa";
 
 const RegisterPage = () => {
-  const { status } = useSession();
-  const router = useRouter();
-
-  if (status === "loading") {
-    return <Loader />;
-  }
-
-  if (status === "unauthenticated") {
-    router.push("/register");
-  }
-
-  if (status === "authenticated") {
-    router.push("/me");
-  }
-
   return (
     <Flex
       minH="100vh"

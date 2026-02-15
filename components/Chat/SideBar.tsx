@@ -24,6 +24,7 @@ import {
   Settings,
   LogOut,
 } from "lucide-react";
+import { signOut } from "next-auth/react";
 import { useState } from "react";
 
 const QUICK_ACTIONS = [
@@ -466,6 +467,7 @@ const SideBar = () => {
                 <Menu.Separator my={1} />
 
                 <Menu.Item
+                  onClick={() => signOut()}
                   value="logout"
                   cursor="pointer"
                   borderRadius="md"
