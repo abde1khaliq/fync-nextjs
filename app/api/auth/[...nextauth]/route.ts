@@ -8,6 +8,12 @@ const authOptions = {
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
     }),
   ],
+  callbacks: {
+    async signIn({ user }: any) {
+      console.log(user);
+      return true;
+    },
+  },
 };
 
 const handler = NextAuth(authOptions);
