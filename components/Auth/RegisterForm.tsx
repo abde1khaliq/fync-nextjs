@@ -143,6 +143,86 @@ const RegisterPage = () => {
 
         {/* Registration Form */}
         <Flex direction="column" gap={3} mb={4}>
+          {/* First Name Input */}
+          <Box>
+            <Text fontSize="sm" mb={1.5}>
+              First Name
+            </Text>
+            <Box position="relative">
+              <Input
+                type="text"
+                placeholder="Enter your first Name"
+                pl={9}
+                size="sm"
+                fontSize="sm"
+                borderRadius="md"
+                bg="gray.50"
+                _dark={{ bg: "gray.800", borderColor: "whiteAlpha.200" }}
+                border="1px solid"
+                borderColor="gray.200"
+                _focus={{
+                  borderColor: "blue.400",
+                  bg: "white",
+                  _dark: { bg: "gray.700", borderColor: "blue.400" },
+                }}
+                _hover={{
+                  borderColor: "gray.300",
+                  _dark: { borderColor: "whiteAlpha.300" },
+                }}
+              />
+              <Box
+                position="absolute"
+                left={2.5}
+                top="50%"
+                transform="translateY(-50%)"
+                color="gray.400"
+                pointerEvents="none"
+              >
+                <User size={16} />
+              </Box>
+            </Box>
+          </Box>
+
+          {/* Last Name Input */}
+          <Box>
+            <Text fontSize="sm" fontWeight="500" mb={1.5}>
+              Last Name
+            </Text>
+            <Box position="relative">
+              <Input
+                type="text"
+                placeholder="Enter your last Name"
+                pl={9}
+                size="sm"
+                fontSize="sm"
+                borderRadius="md"
+                bg="gray.50"
+                _dark={{ bg: "gray.800", borderColor: "whiteAlpha.200" }}
+                border="1px solid"
+                borderColor="gray.200"
+                _focus={{
+                  borderColor: "blue.400",
+                  bg: "white",
+                  _dark: { bg: "gray.700", borderColor: "blue.400" },
+                }}
+                _hover={{
+                  borderColor: "gray.300",
+                  _dark: { borderColor: "whiteAlpha.300" },
+                }}
+              />
+              <Box
+                position="absolute"
+                left={2.5}
+                top="50%"
+                transform="translateY(-50%)"
+                color="gray.400"
+                pointerEvents="none"
+              >
+                <User size={16} />
+              </Box>
+            </Box>
+          </Box>
+
           {/* Username Input */}
           <Box>
             <Text fontSize="sm" fontWeight="500" mb={1.5}>
