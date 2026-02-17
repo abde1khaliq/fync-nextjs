@@ -1,1 +1,1 @@
-# FYNC - CHATTING APPLICATION
+# FYNC - Chatting Application
