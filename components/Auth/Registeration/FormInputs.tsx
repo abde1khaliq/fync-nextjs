@@ -1,13 +1,19 @@
+"use client";
+
 import { Box, Button, Field, Flex, Input, InputGroup } from "@chakra-ui/react";
 import RegisterForm from "@/app/lib/schemas/registeration";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LockIcon, Mail, User2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import z from "zod";
+import AxClient from "@/app/services/AxiosClient";
+import { signIn } from "next-auth/react";
+import { useRouter } from "next/navigation";
 
 type Form = z.infer<typeof RegisterForm>;
 
 const FormInputs = () => {
+  const router = useRouter();
   const {
     handleSubmit,
     register,
@@ -18,7 +24,29 @@ const FormInputs = () => {
   });
 
   const OnRegister = async (data: Form) => {
-    console.log(data);
+    try {
+      const response = await AxClient.post("/register", data);
+
+      if (response.status === 201) {
+        // Automatically sign in the new user
+        const result = await signIn("credentials", {
+          redirect: false,
+          email: data.email,
+          password: data.password,
+        });
+
+        if (result?.error) {
+          console.error("Login failed:", result.error);
+        } else {
+          console.log("Login success:", result);
+          router.push("/me");
+        }
+      } else {
+        console.error("Registration failed:", response.data);
+      }
+    } catch (err) {
+      console.error("Error during registration:", err);
+    }
   };
 
   return (

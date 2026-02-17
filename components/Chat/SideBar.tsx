@@ -24,7 +24,7 @@ import {
   Settings,
   LogOut,
 } from "lucide-react";
-import { signOut } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 import { useState } from "react";
 
 const QUICK_ACTIONS = [
@@ -121,6 +121,7 @@ const EXAMPLE_FRIENDS = [
 
 const SideBar = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const { data: session, status } = useSession();
 
   return (
     <>
@@ -409,7 +410,7 @@ const SideBar = () => {
                 </Box>
                 <Box flex={1} minW={0}>
                   <Text fontSize="sm" truncate>
-                    Ahmed Abdelkhaliq
+                    {session?.user?.email}
                   </Text>
                   <Text
                     fontSize="xs"
@@ -417,7 +418,7 @@ const SideBar = () => {
                     _dark={{ color: "gray.400" }}
                     truncate
                   >
-                    @abdelkhaliq
+                    {session?.user?.name}
                   </Text>
                 </Box>
                 <Box color="gray.400">
