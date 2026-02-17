@@ -1,6 +1,6 @@
 "use client";
 
-import LoginPage from "@/components/Auth/LoginForm";
+import LoginPage from "@/components/Auth/Login/LoginForm";
 
 export default function Login() {
   return <LoginPage />;

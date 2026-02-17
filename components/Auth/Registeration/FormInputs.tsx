@@ -1,7 +1,7 @@
 "use client";
 
 import { Box, Button, Field, Flex, Input, InputGroup } from "@chakra-ui/react";
-import RegisterForm from "@/app/lib/schemas/registeration";
+import RegisterFormSchema from "@/app/lib/schemas/registeration";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LockIcon, Mail, User2 } from "lucide-react";
 import { useForm } from "react-hook-form";
@@ -10,7 +10,7 @@ import AxClient from "@/app/services/AxiosClient";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
-type Form = z.infer<typeof RegisterForm>;
+type Form = z.infer<typeof RegisterFormSchema>;
 
 const FormInputs = () => {
   const router = useRouter();
@@ -19,7 +19,7 @@ const FormInputs = () => {
     register,
     formState: { errors },
   } = useForm<Form>({
-    resolver: zodResolver(RegisterForm),
+    resolver: zodResolver(RegisterFormSchema),
     mode: "onChange",
   });
 

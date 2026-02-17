@@ -1,6 +1,6 @@
 import z from "zod";
 
-const RegisterForm = z.object({
+const RegisterFormSchema = z.object({
   first_name: z
     .string()
     .min(2, "First name must be at least 2 characters")
@@ -30,4 +30,4 @@ const RegisterForm = z.object({
     ),
 });
 
-export default RegisterForm;
+export default RegisterFormSchema;
