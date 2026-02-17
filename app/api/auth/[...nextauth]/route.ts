@@ -4,6 +4,7 @@ import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { createServerSupabaseClient } from "@/app/lib/supabase/server";
 import passwordHash from "password-hash";
+import { NextResponse } from "next/server";
 
 const authOptions: NextAuthOptions = {
   providers: [
@@ -60,6 +61,42 @@ const authOptions: NextAuthOptions = {
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
     }),
   ],
+  callbacks: {
+    async signIn({ user, account, profile }) {
+      const supabase = createServerSupabaseClient();
+
+      // Check if user exists in Supabase
+      const { data: existingUser, error } = await supabase
+        .from("users")
+        .select("*")
+        .eq("email", user.email)
+        .single();
+
+      if (error && error.code !== "PGRST116") {
+        console.error("Supabase error:", error.message);
+        return false;
+      }
+
+      if (!existingUser) {
+        const { error: insertError } = await supabase.from("users").insert([
+          {
+            name: user.name,
+            email: user.email,
+            image: user.image,
+          },
+        ]);
+
+        if (insertError) {
+          console.error(
+            "Failed to insert new OAuth user:",
+            insertError.message,
+          );
+          return false;
+        }
+      }
+      return true;
+    },
+  },
 };
 
 const handler = NextAuth(authOptions);
