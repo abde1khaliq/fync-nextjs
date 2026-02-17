@@ -1,7 +1,8 @@
 import NextAuth from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
+import type { NextAuthOptions } from "next-auth";
 
-const authOptions = {
+const authOptions: NextAuthOptions = {
   providers: [
     GoogleProvider({
       clientId: process.env.GOOGLE_CLIENT_ID!,
@@ -9,8 +10,7 @@ const authOptions = {
     }),
   ],
   callbacks: {
-    async signIn({ user }: any) {
-      console.log(user);
+    async signIn({ user }) {
       return true;
     },
   },
