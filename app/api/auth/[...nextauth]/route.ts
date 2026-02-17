@@ -7,6 +7,7 @@ import passwordHash from "password-hash";
 import { NextResponse } from "next/server";
 
 const authOptions: NextAuthOptions = {
+  secret: process.env.AUTH_SECRET
   providers: [
     CredentialsProvider({
       name: "Credentials",
