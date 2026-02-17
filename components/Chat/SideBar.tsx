@@ -9,6 +9,7 @@ import {
   Avatar,
   Text,
   Drawer,
+  Menu,
 } from "@chakra-ui/react";
 import {
   Search,
@@ -18,7 +19,12 @@ import {
   MessageSquare,
   UserPlus,
   X,
+  MoreVertical,
+  User,
+  Settings,
+  LogOut,
 } from "lucide-react";
+import { signOut, useSession } from "next-auth/react";
 import { useState } from "react";
 
 const QUICK_ACTIONS = [
@@ -115,6 +121,7 @@ const EXAMPLE_FRIENDS = [
 
 const SideBar = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const { data: session, status } = useSession();
 
   return (
     <>
@@ -360,6 +367,125 @@ const SideBar = () => {
               </Flex>
             ))}
           </Box>
+        </Box>
+
+        {/* Profile Section */}
+        <Box
+          p={2}
+          borderTop="1px solid"
+          borderColor="gray.200"
+          _dark={{ borderColor: "whiteAlpha.200" }}
+        >
+          <Menu.Root>
+            <Menu.Trigger asChild>
+              <Flex
+                align="center"
+                gap={2.5}
+                p={2}
+                borderRadius="md"
+                cursor="pointer"
+                _hover={{
+                  bg: "gray.50",
+                  _dark: { bg: "whiteAlpha.50" },
+                }}
+                transition="all 0.2s"
+              >
+                <Box position="relative">
+                  <Avatar.Root size="sm">
+                    <Avatar.Image src="https://i.pravatar.cc/150?img=68" />
+                    <Avatar.Fallback>AA</Avatar.Fallback>
+                  </Avatar.Root>
+                  <Box
+                    position="absolute"
+                    bottom={0}
+                    right={0}
+                    w="10px"
+                    h="10px"
+                    bg="green.500"
+                    borderRadius="full"
+                    border="2px solid"
+                    borderColor="white"
+                    _dark={{ borderColor: "accentW" }}
+                  />
+                </Box>
+                <Box flex={1} minW={0}>
+                  <Text fontSize="sm" truncate>
+                    {session?.user?.email}
+                  </Text>
+                  <Text
+                    fontSize="xs"
+                    color="gray.500"
+                    _dark={{ color: "gray.400" }}
+                    truncate
+                  >
+                    {session?.user?.name}
+                  </Text>
+                </Box>
+                <Box color="gray.400">
+                  <MoreVertical size={16} />
+                </Box>
+              </Flex>
+            </Menu.Trigger>
+
+            <Menu.Positioner>
+              <Menu.Content
+                minW="200px"
+                shadow="lg"
+                borderRadius="md"
+                p={1}
+                fontFamily="Inter"
+              >
+                <Menu.Item
+                  value="profile"
+                  cursor="pointer"
+                  borderRadius="md"
+                  _hover={{
+                    bg: "gray.50",
+                    _dark: { bg: "whiteAlpha.100" },
+                  }}
+                >
+                  <Flex align="center" gap={2} px={2} py={1.5}>
+                    <User size={14} />
+                    <Text fontSize="sm">View Profile</Text>
+                  </Flex>
+                </Menu.Item>
+
+                <Menu.Item
+                  value="settings"
+                  cursor="pointer"
+                  borderRadius="md"
+                  _hover={{
+                    bg: "gray.50",
+                    _dark: { bg: "whiteAlpha.100" },
+                  }}
+                >
+                  <Flex align="center" gap={2} px={2} py={1.5}>
+                    <Settings size={14} />
+                    <Text fontSize="sm">Settings</Text>
+                  </Flex>
+                </Menu.Item>
+
+                <Menu.Separator my={1} />
+
+                <Menu.Item
+                  onClick={() => signOut()}
+                  value="logout"
+                  cursor="pointer"
+                  borderRadius="md"
+                  color="red.500"
+                  _hover={{
+                    bg: "red.50",
+                    _dark: { bg: "red.900/20" },
+                  }}
+                >
+                  <Flex align="center" gap={2} px={2} py={1.5}>
+                    <LogOut size={14} />
+                    <Text fontSize="sm">Logout</Text>
+                  </Flex>
+                </Menu.Item>
+              </Menu.Content>
+            </Menu.Positioner>
+          </Menu.Root>
         </Box>
       </Box>
 
