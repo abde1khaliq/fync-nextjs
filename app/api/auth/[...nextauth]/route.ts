@@ -4,10 +4,9 @@ import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { createServerSupabaseClient } from "@/app/lib/supabase/server";
 import passwordHash from "password-hash";
-import { NextResponse } from "next/server";
 
 const authOptions: NextAuthOptions = {
-  secret: process.env.AUTH_SECRET
+  secret: process.env.AUTH_SECRET,
   providers: [
     CredentialsProvider({
       name: "Credentials",
