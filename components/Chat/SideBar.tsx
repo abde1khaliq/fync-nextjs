@@ -96,32 +96,28 @@ const EXAMPLE_FRIENDS = [
     avatar: "https://i.pravatar.cc/150?img=12",
     online: true,
   },
+];
+
+const MY_FRIENDS = [
   {
-    id: 2,
-    name: "Lisa Martinez",
-    username: "@lisamartinez",
-    avatar: "https://i.pravatar.cc/150?img=25",
-    online: false,
-  },
-  {
-    id: 3,
-    name: "Tom Anderson",
-    username: "@tomanderson",
-    avatar: "https://i.pravatar.cc/150?img=33",
+    id: 1,
+    name: "Sarah Johnson",
+    username: "@sarahjohnson",
+    avatar: "https://i.pravatar.cc/150?img=1",
     online: true,
-  },
-  {
-    id: 4,
-    name: "Rachel Green",
-    username: "@rachelgreen",
-    avatar: "https://i.pravatar.cc/150?img=47",
-    online: false,
   },
 ];
 
 const SideBar = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [friendSearch, setFriendSearch] = useState("");
   const { data: session, status } = useSession();
+
+  const filteredSuggestions = EXAMPLE_FRIENDS.filter(
+    (f) =>
+      f.name.toLowerCase().includes(friendSearch.toLowerCase()) ||
+      f.username.toLowerCase().includes(friendSearch.toLowerCase()),
+  );
 
   return (
     <>
@@ -519,7 +515,19 @@ const SideBar = () => {
               </Flex>
             </Drawer.Header>
 
-            <Drawer.Body p={4}>
+            <Drawer.Body
+              p={4}
+              overflowY="auto"
+              css={{
+                "&::-webkit-scrollbar": { width: "5px" },
+                "&::-webkit-scrollbar-track": { background: "transparent" },
+                "&::-webkit-scrollbar-thumb": {
+                  background: "#CBD5E0",
+                  borderRadius: "3px",
+                },
+                "&::-webkit-scrollbar-thumb:hover": { background: "#A0AEC0" },
+              }}
+            >
               {/* Search Input */}
               <Box position="relative" mb={4}>
                 <Input
@@ -529,6 +537,8 @@ const SideBar = () => {
                   fontSize="sm"
                   borderRadius="md"
                   bg="gray.50"
+                  value={friendSearch}
+                  onChange={(e) => setFriendSearch(e.target.value)}
                   _dark={{
                     bg: "whiteAlpha.100",
                     borderColor: "whiteAlpha.200",
@@ -553,17 +563,137 @@ const SideBar = () => {
                 </Box>
               </Box>
 
+              {/* Add Friends Section */}
+              <Text
+                fontSize="xs"
+                fontWeight="600"
+                color="gray.500"
+                _dark={{ color: "gray.400" }}
+                textTransform="uppercase"
+                letterSpacing="wider"
+                mb={2}
+              >
+                Suggestions
+              </Text>
+
               {/* Friends List */}
+              <Flex direction="column" gap={2} mb={6}>
+                {filteredSuggestions.length > 0 ? (
+                  filteredSuggestions.map((friend) => (
+                    <Flex
+                      key={friend.id}
+                      align="center"
+                      gap={3}
+                      p={2.5}
+                      borderColor={"accentW"}
+                      borderRadius="md"
+                      border="1px solid"
+                      _dark={{ borderColor: "accentW", bg: "accentW" }}
+                      bg="white"
+                    >
+                      <Box position="relative">
+                        <Avatar.Root size="md">
+                          <Avatar.Image src={friend.avatar} />
+                          <Avatar.Fallback>{friend.name[0]}</Avatar.Fallback>
+                        </Avatar.Root>
+                        {friend.online && (
+                          <Box
+                            position="absolute"
+                            bottom={0}
+                            right={0}
+                            w="12px"
+                            h="12px"
+                            bg="green.500"
+                            borderRadius="full"
+                            border="2px solid"
+                            borderColor="white"
+                            _dark={{ borderColor: "gray.800" }}
+                          />
+                        )}
+                      </Box>
+
+                      <Box flex={1}>
+                        <Text fontSize="sm" fontWeight="600" mb={0.5}>
+                          {friend.name}
+                        </Text>
+                        <Text fontSize="xs" color="gray.500">
+                          {friend.username}
+                        </Text>
+                      </Box>
+
+                      <Button
+                        size="xs"
+                        colorScheme="blue"
+                        variant="outline"
+                        fontSize="xs"
+                        borderRadius="md"
+                        _hover={{
+                          bg: "accentWB",
+                          _dark: { bg: "accentWB" },
+                        }}
+                      >
+                        Add
+                      </Button>
+                    </Flex>
+                  ))
+                ) : (
+                  <Flex
+                    align="center"
+                    justify="center"
+                    py={4}
+                    borderRadius="md"
+                    border="1px dashed"
+                    borderColor="gray.200"
+                    _dark={{ borderColor: "whiteAlpha.200" }}
+                  >
+                    <Text fontSize="xs" color="gray.400">
+                      No results for "{friendSearch}"
+                    </Text>
+                  </Flex>
+                )}
+              </Flex>
+
+              {/* ── My Friends Section ── */}
+              <Flex align="center" justify="space-between" mb={2}>
+                <Text
+                  fontSize="xs"
+                  fontWeight="600"
+                  color="gray.500"
+                  _dark={{ color: "gray.400" }}
+                  textTransform="uppercase"
+                  letterSpacing="wider"
+                >
+                  My Friends
+                </Text>
+                {/* online count badge */}
+                <Flex
+                  align="center"
+                  justify="center"
+                  bg="green.100"
+                  color="green.700"
+                  _dark={{ bg: "green.900/30", color: "green.300" }}
+                  borderRadius="full"
+                  px={2}
+                  py={0.5}
+                  fontSize="10px"
+                  fontWeight="600"
+                  gap={1}
+                >
+                  <Box w="6px" h="6px" bg="green.500" borderRadius="full" />
+                  {MY_FRIENDS.filter((f) => f.online).length} online
+                </Flex>
+              </Flex>
+
               <Flex direction="column" gap={2}>
-                {EXAMPLE_FRIENDS.map((friend) => (
+                {MY_FRIENDS.map((friend) => (
                   <Flex
                     key={friend.id}
                     align="center"
                     gap={3}
-                    p={1}
-                    borderColor={"accentW"}
+                    p={2.5}
                     borderRadius="md"
                     border="1px solid"
+                    borderColor="accentW"
                     _dark={{ borderColor: "accentW", bg: "accentW" }}
                     bg="white"
                   >
@@ -592,24 +722,13 @@ const SideBar = () => {
                       <Text fontSize="sm" fontWeight="600" mb={0.5}>
                         {friend.name}
                       </Text>
-                      <Text fontSize="xs" color="gray.500">
-                        {friend.username}
+                      <Text
+                        fontSize="xs"
+                        color={friend.online ? "green.500" : "gray.400"}
+                      >
+                        {friend.online ? "Online" : "Offline"}
                       </Text>
                     </Box>
-
-                    <Button
-                      size="xs"
-                      colorScheme="blue"
-                      variant="outline"
-                      fontSize="xs"
-                      borderRadius="md"
-                      _hover={{
-                        bg: "accentWB",
-                        _dark: { bg: "accentWB" },
-                      }}
-                    >
-                      Add
-                    </Button>
                   </Flex>
                 ))}
               </Flex>
